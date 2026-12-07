@@ -6,6 +6,7 @@ import useAuthUser from "@/hooks/useAuthUser";
 
 import { WidgetRunner } from "@/components/AIWidgets/WidgetRunner";
 import { widgetsAtomFor } from "@/components/AIWidgets/store";
+import { PluginScope } from "@/components/PluginScope";
 
 interface Props {
   encounter?: unknown;
@@ -29,11 +30,13 @@ export default function EncounterWidgets({ encounterId }: Props) {
   if (enabled.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-2">
-      <Toaster position="top-center" richColors closeButton />
-      {enabled.map((w) => (
-        <WidgetRunner key={w.id} widget={w} encounterId={encounterId} />
-      ))}
-    </div>
+    <PluginScope>
+      <div className="flex flex-col gap-2">
+        <Toaster position="top-center" richColors closeButton />
+        {enabled.map((w) => (
+          <WidgetRunner key={w.id} widget={w} encounterId={encounterId} />
+        ))}
+      </div>
+    </PluginScope>
   );
 }

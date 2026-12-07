@@ -1,15 +1,8 @@
-const secondary = {
-  50: "#F9FAFB",
-  100: "#FBFAFC",
-  200: "#F7F5FA",
-  300: "#F1EDF7",
-  400: "#DFDAE8",
-  500: "#BFB8CC",
-  600: "#9187A1",
-  700: "#7D728F",
-  800: "#6A5F7A",
-  900: "#453C52",
-};
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+// Theme tokens are owned by the host (care_fe), so the plugin follows its light/dark theme.
+const scale = (resolve) =>
+  Object.fromEntries(STEPS.map((step) => [step, resolve(step)]));
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -27,27 +20,52 @@ module.exports = {
         sans: ["Figtree", "sans-serif"],
       },
       colors: {
-        green: "colors.emerald",
-        yellow: "colors.amber",
-        purple: "colors.violet",
-        primary: {
-          100: "#def7ec",
-          200: "#bcf0da",
-          300: "#84e1bc",
-          400: "#31c48d",
-          500: "#0d9f6e",
-          600: "#057a55",
-          700: "#046c4e",
-          800: "#03543F",
-          900: "#014737",
-          DEFAULT: "#0d9f6e",
+        background: "var(--background)",
+        "soft-background": "var(--soft-background)",
+        "muted-background": "var(--muted-background)",
+        "strong-background": "var(--strong-background)",
+        foreground: "var(--foreground)",
+        "muted-foreground": "var(--muted-foreground)",
+        "soft-foreground": "var(--soft-foreground)",
+        "placeholder-foreground": "var(--placeholder-foreground)",
+        "disabled-foreground": "var(--disabled-foreground)",
+        "inverse-foreground": "var(--inverse-foreground)",
+        muted: "var(--muted)",
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
         },
-        secondary: secondary,
-        danger: "colors.red",
-        warning: "colors.amber",
-        alert: "colors.violet",
-        gray: "colors.gray",
-        zinc: "colors.zinc",
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
+        primary: {
+          ...scale((step) => `var(--primary-${step})`),
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          ...scale((step) => `var(--color-neutral-${step})`),
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive)",
+          foreground: "var(--destructive-foreground)",
+        },
+        border: "var(--border)",
+        "soft-border": "var(--soft-border)",
+        "strong-border": "var(--strong-border)",
+        "stronger-border": "var(--stronger-border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        danger: scale((step) => `var(--color-red-${step})`),
+        warning: scale((step) => `var(--color-amber-${step})`),
+        alert: scale((step) => `var(--color-violet-${step})`),
       },
       scale: {
         25: "0.25",

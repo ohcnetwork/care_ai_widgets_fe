@@ -5,6 +5,7 @@ import useAuthUser from "@/hooks/useAuthUser";
 
 import { WidgetRunner } from "@/components/AIWidgets/WidgetRunner";
 import { widgetsAtomFor } from "@/components/AIWidgets/store";
+import { PluginScope } from "@/components/PluginScope";
 
 interface Props {
   encounterId: string;
@@ -24,10 +25,12 @@ export function WidgetSlot({ encounterId }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      {enabled.map((w) => (
-        <WidgetRunner key={w.id} widget={w} encounterId={encounterId} />
-      ))}
-    </div>
+    <PluginScope>
+      <div className="flex flex-col gap-2">
+        {enabled.map((w) => (
+          <WidgetRunner key={w.id} widget={w} encounterId={encounterId} />
+        ))}
+      </div>
+    </PluginScope>
   );
 }

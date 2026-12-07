@@ -5,19 +5,39 @@
 }
 
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  The nested import above scopes Tailwind's theme variables to
+  `.care_ai_widgets_fe-container :root`, which never matches, and the host does
+  not emit the large radius tokens. Define them explicitly.
+*/
+.care_ai_widgets_fe-container {
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  /* max-w-* utilities read these; the host only emits the ones it uses. */
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+}
+
+/*
+  Tailwind's scoped preflight resets borders to `currentColor`, and a global `*`
+  rule loses to it on specificity, so the default border color is scoped too.
 */
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+  .care_ai_widgets_fe-container *,
+  .care_ai_widgets_fe-container ::after,
+  .care_ai_widgets_fe-container ::before,
+  .care_ai_widgets_fe-container ::backdrop,
+  .care_ai_widgets_fe-container ::file-selector-button {
+    border-color: var(--border, var(--color-gray-200, currentColor));
   }
 }

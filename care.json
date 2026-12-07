@@ -1,0 +1,15 @@
+{
+  "id": "care-ai-widgets",
+  "name": "CARE AI Widgets",
+  "description": "AI-powered widgets for the CARE encounter overview. Clinicians build prompt-driven widgets that summarise the chart with sources, rank differential diagnoses and drug interactions, raise clinical alerts and work out scores, then turn each one on for their own encounters.",
+  "publisher": "ohcnetwork",
+  "license": "MIT",
+  "icon": "https://care-3-1.care-ai-widgets-fe.pages.dev/assets/icon.svg",
+  "categories": ["ai", "productivity", "clinical-support"],
+
+  "frontend": {
+    "url": "https://care-3-1.care-ai-widgets-fe.pages.dev/assets/remoteEntry.js",
+    "name": "care_ai_widgets_fe",
+    "plug": "care_ai_widgets_fe"
+  }
+}

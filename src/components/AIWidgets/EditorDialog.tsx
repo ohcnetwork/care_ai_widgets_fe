@@ -72,7 +72,7 @@ export function EditorDialog({ open, onOpenChange, widget, onSave }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl">
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{t("ai_widgets__editor_title")}</DialogTitle>
         </DialogHeader>
@@ -95,17 +95,17 @@ export function EditorDialog({ open, onOpenChange, widget, onSave }: Props) {
                 setDraft({ ...draft, type: v as WidgetType })
               }
             >
-              <SelectTrigger className="h-auto py-1">
+              <SelectTrigger className="h-auto w-full py-1.5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {TYPE_OPTIONS.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
                     <div className="flex flex-col">
-                      <span className="flex justify-start font-medium ">
+                      <span className="flex justify-start font-medium">
                         {opt.label}
                       </span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-soft-foreground text-xs">
                         {opt.description}
                       </span>
                     </div>
@@ -125,7 +125,7 @@ export function EditorDialog({ open, onOpenChange, widget, onSave }: Props) {
               rows={8}
               className="font-mono text-sm"
             />
-            <div className="flex justify-end text-xs text-gray-500">
+            <div className="text-soft-foreground flex justify-end text-xs">
               ~{tokenEstimate} {t("ai_widgets__tokens")}
             </div>
           </div>
@@ -136,7 +136,7 @@ export function EditorDialog({ open, onOpenChange, widget, onSave }: Props) {
               value={draft.model}
               onValueChange={(v) => setDraft({ ...draft, model: v })}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import { toast } from "sonner";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { request } from "@/lib/request";
@@ -70,31 +71,29 @@ export function WidgetRunner({ widget, encounterId }: Props) {
   const errorMsg = errorToString(query.error);
 
   return (
-    <section className="rounded-md border border-orange-200 bg-white">
-      <header className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+    <section className="bg-card text-card-foreground rounded-lg border border-orange-200 shadow-xs dark:border-orange-400/35">
+      <header className="flex items-center justify-between gap-2 px-3 py-2">
         <button
           type="button"
           onClick={() => setCollapsed((v) => !v)}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded text-left hover:text-gray-900"
+          className="hover:text-foreground focus-visible:ring-ring/50 flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-3"
           aria-expanded={!collapsed}
         >
           {collapsed ? (
-            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+            <ChevronRight className="text-soft-foreground size-4 shrink-0" />
           ) : (
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+            <ChevronDown className="text-soft-foreground size-4 shrink-0" />
           )}
           <span
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
+            className="size-1.5 shrink-0 rounded-full bg-amber-500"
             aria-hidden
           />
-          <h3 className="truncate text-xs font-medium text-gray-800">
-            {widget.name}
-          </h3>
-          <span className="shrink-0 rounded border border-amber-200 bg-amber-50 px-1 py-px text-[10px] font-medium uppercase tracking-wide text-amber-700">
+          <h3 className="truncate text-sm font-semibold">{widget.name}</h3>
+          <Badge variant="amber" size="xs">
             AI
-          </span>
+          </Badge>
         </button>
-        <div className="flex shrink-0 items-center gap-2 text-[11px] text-gray-500">
+        <div className="text-soft-foreground flex shrink-0 items-center gap-2 text-xs">
           {hasResult && !query.isFetching && !collapsed && (
             <span className="hidden sm:inline">
               {t("ai_widgets__duration_seconds", {
@@ -105,43 +104,35 @@ export function WidgetRunner({ widget, encounterId }: Props) {
             </span>
           )}
           {!hasResult && !query.isFetching && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-6 px-2 text-[11px]"
-              onClick={() => query.refetch()}
-            >
-              <Play className="h-3 w-3" />
+            <Button size="xs" variant="outline" onClick={() => query.refetch()}>
+              <Play />
               {t("ai_widgets__run")}
             </Button>
           )}
           {hasResult && !query.isFetching && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-6 px-2 text-[11px] text-gray-600 hover:text-gray-900"
-              onClick={() => query.refetch()}
-            >
-              <RefreshCw className="h-3 w-3" />
+            <Button size="xs" variant="ghost" onClick={() => query.refetch()}>
+              <RefreshCw />
               {t("ai_widgets__rerun")}
             </Button>
           )}
           {query.isFetching && (
             <span className="flex items-center gap-1">
-              <Loader2 className="h-3 w-3 animate-spin" />
+              <Loader2 className="size-3.5 animate-spin" />
               {t("ai_widgets__thinking")}
             </span>
           )}
         </div>
       </header>
       {!collapsed && (
-        <div className="border-t border-gray-100 px-3 py-2.5">
+        <div className="border-t px-3 py-3">
           {query.isFetching && !hasResult && (
-            <p className="text-xs text-gray-500">{t("ai_widgets__thinking")}</p>
+            <p className="text-soft-foreground text-sm">
+              {t("ai_widgets__thinking")}
+            </p>
           )}
           {!query.isFetching && errorMsg && <ErrorState message={errorMsg} />}
           {!query.isFetching && !hasResult && !errorMsg && (
-            <p className="text-xs text-gray-500">
+            <p className="text-soft-foreground text-sm">
               {t("ai_widgets__not_run_yet")}
             </p>
           )}
@@ -157,9 +148,9 @@ export function WidgetRunner({ widget, encounterId }: Props) {
 function ErrorState({ message }: { message: string }) {
   const { t } = useTranslation();
   return (
-    <div className="rounded border border-rose-200 bg-rose-50 px-2.5 py-2 text-xs text-rose-900">
+    <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900 dark:border-red-400/35 dark:bg-red-400/15 dark:text-red-300">
       <div className="font-medium">{t("ai_widgets__error")}</div>
-      <p className="mt-0.5 text-[11px]">{message}</p>
+      <p className="mt-0.5 text-xs">{message}</p>
     </div>
   );
 }
@@ -197,10 +188,12 @@ function RenderedOutput({
   return (
     <div className="flex flex-col gap-2">
       {body}
-      <div className="flex items-center justify-end pt-1 text-[11px] text-gray-400">
-        <button
+      <div className="flex items-center justify-end pt-1">
+        <Button
           type="button"
-          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-gray-100 hover:text-gray-700"
+          size="xs"
+          variant="ghost"
+          className="text-soft-foreground"
           onClick={() => {
             void navigator.clipboard.writeText(
               outputToText(widget, response.output),
@@ -208,9 +201,9 @@ function RenderedOutput({
             toast.success(t("ai_widgets__copied"));
           }}
         >
-          <Copy className="h-3 w-3" />
+          <Copy />
           {t("ai_widgets__copy")}
-        </button>
+        </Button>
       </div>
     </div>
   );
