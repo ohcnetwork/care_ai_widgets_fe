@@ -84,7 +84,6 @@ const matches = (value: string, search: string) =>
 function WidgetCard({
   icon: Icon,
   title,
-  subtitle,
   description,
   badge,
   chips,
@@ -92,7 +91,6 @@ function WidgetCard({
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
-  subtitle?: string;
   description: string;
   badge?: ReactNode;
   chips: ReactNode;
@@ -110,11 +108,6 @@ function WidgetCard({
               <CardTitle className="line-clamp-1">{title}</CardTitle>
               {badge}
             </div>
-            {subtitle && (
-              <div className="text-soft-foreground text-xs italic">
-                {subtitle}
-              </div>
-            )}
             <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">
               {description}
             </p>
@@ -165,7 +158,6 @@ export function AIWidgetsSettingsPage() {
       name: preset?.name ?? "",
       type: preset?.type ?? "markdown",
       prompt: preset?.prompt ?? "",
-      model: preset?.model ?? "gpt-4.1-mini",
       enabled: true,
     });
     setOpen(true);
@@ -306,7 +298,6 @@ export function AIWidgetsSettingsPage() {
                       key={w.id}
                       icon={meta.icon}
                       title={w.name || t("ai_widgets__untitled")}
-                      subtitle={w.model}
                       description={w.prompt}
                       badge={
                         <Badge

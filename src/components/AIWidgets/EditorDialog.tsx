@@ -22,8 +22,6 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { Widget, WidgetType } from "@/components/AIWidgets/types";
 
-const ALLOWED_MODELS = ["gpt-4.1-mini", "gpt-4.1", "gpt-5.4-mini", "gpt-5.4"];
-
 const TYPE_OPTIONS: {
   value: WidgetType;
   label: string;
@@ -128,25 +126,6 @@ export function EditorDialog({ open, onOpenChange, widget, onSave }: Props) {
             <div className="text-soft-foreground flex justify-end text-xs">
               ~{tokenEstimate} {t("ai_widgets__tokens")}
             </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <Label>{t("ai_widgets__model")}</Label>
-            <Select
-              value={draft.model}
-              onValueChange={(v) => setDraft({ ...draft, model: v })}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ALLOWED_MODELS.map((m) => (
-                  <SelectItem key={m} value={m}>
-                    {m}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
         </div>
 

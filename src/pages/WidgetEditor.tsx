@@ -29,7 +29,6 @@ export default function WidgetEditor({ widgetId }: Props) {
       name: "",
       type: "markdown",
       prompt: "",
-      model: "gpt-4.1-mini",
       enabled: true,
     },
   );
