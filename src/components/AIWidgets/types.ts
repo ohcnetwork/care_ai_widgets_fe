@@ -10,13 +10,11 @@ export interface Widget {
   name: string;
   type: WidgetType;
   prompt: string;
-  model: string;
   enabled: boolean;
 }
 
 export interface AskRequest {
   prompt: string;
-  model: string;
   response_schema?: Record<string, unknown> | null;
   max_tool_iterations?: number;
 }
@@ -26,18 +24,8 @@ export interface ToolCallRecord {
   arguments?: string | null;
 }
 
-export interface AskUsage {
-  requests?: number;
-  input_tokens?: number;
-  output_tokens?: number;
-  total_tokens?: number;
-  [key: string]: unknown;
-}
-
 export interface AskResponse<TOutput = unknown> {
   output: TOutput;
-  model: string;
-  usage: AskUsage;
   tool_calls: ToolCallRecord[];
   duration_ms: number;
 }

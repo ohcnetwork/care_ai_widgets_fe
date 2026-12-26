@@ -17,7 +17,7 @@ Widgets never run on their own. Each one generates output only when someone clic
 | **Markdown**      | Structured sections with warning and info callouts                    |
 
 - **Template gallery** — ready-made widgets: Encounter brief, Differential diagnosis, Care plan, BMI calculator, Drug-drug interactions, Discharge summary, Handover (SBAR), MEWS score and Clinical alerts. Decision-support templates are marked "Review before enabling".
-- **Custom widgets** — your own name, prompt, output type and model.
+- **Custom widgets** — your own name, prompt and output type.
 - **On / Off per widget** — only enabled widgets appear on the encounter overview.
 - **Per-user storage** — widgets are saved in `localStorage`, scoped to the signed-in user.
 - **Copy to clipboard** — plain-text export of any result.
@@ -32,7 +32,7 @@ Widgets never run on their own. Each one generates output only when someone clic
 
 ![Templates](docs/screenshots/templates.png)
 
-**Editor** — set the name, type, prompt and model.
+**Editor** — set the name, type and prompt.
 
 ![Editor](docs/screenshots/editor.png)
 
@@ -45,7 +45,7 @@ Widgets never run on their own. Each one generates output only when someone clic
 ### 1. Requirements
 
 - A running [CARE frontend](https://github.com/ohcnetwork/care_fe) (3.1 or later) and CARE backend.
-- The [**CARE AI backend**](https://github.com/ohcnetwork/care_ai_be) plugin installed on your CARE server. It provides the `/api/care_ai/encounter/{encounterId}/ask/` endpoint that generates every widget result. Without it, widgets load but cannot produce output.
+- The [**CARE AI Widgets backend**](https://github.com/ohcnetwork/care_ai_be) plugin installed on your CARE server and connected to Medispeak. It provides the `/api/care_ai_widgets/encounter/{encounterId}/ask/` endpoint that generates every widget result, using the AI model set in [Medispeak](https://github.com/medispeak/backend). Without it, widgets load but cannot produce output.
 - Node.js 22.9 or later, to build or develop this plugin.
 
 ### 2. Add the plugin to CARE
@@ -112,7 +112,6 @@ Restart the `care_fe` dev server after changing the environment variable.
    - **Name** — the title shown on the encounter overview.
    - **Widget type** — the shape of the result (cited summary, ranked list, score, alerts or markdown).
    - **Prompt** — what the AI should produce. Be specific about what to include and how to score or rank it.
-   - **Model** — `gpt-4.1-mini`, `gpt-4.1`, `gpt-5.4-mini` or `gpt-5.4`.
 4. Click **Save widget**.
 
 Use the filter pills (**Summaries**, **Decision support**, **Scores**) and the search box to narrow either tab.

@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-import { request } from "@/lib/request";
+import { HttpError, request } from "@/lib/request";
 import aiWidgetsApi from "@/components/AIWidgets/api";
 import { AlertsWidget } from "@/components/AIWidgets/renderers/AlertsWidget";
 import { CitedSummaryWidget } from "@/components/AIWidgets/renderers/CitedSummaryWidget";
@@ -43,20 +43,12 @@ export function WidgetRunner({ widget, encounterId }: Props) {
   const [collapsed, setCollapsed] = useState(false);
 
   const query = useQuery<AskResponse>({
-    queryKey: [
-      "ai-widget",
-      widget.id,
-      encounterId,
-      widget.prompt,
-      widget.model,
-      widget.type,
-    ],
+    queryKey: ["ai-widget", widget.id, encounterId, widget.prompt, widget.type],
     queryFn: ({ signal }) =>
       request(aiWidgetsApi.ask, {
         pathParams: { encounterId },
         body: {
           prompt: widget.prompt,
-          model: widget.model,
           response_schema: SCHEMAS[widget.type],
         },
         signal,
@@ -211,6 +203,12 @@ function RenderedOutput({
 
 function errorToString(err: unknown): string | null {
   if (!err) return null;
+  if (err instanceof HttpError) {
+    // A refused request names its fields instead: { prompt: ["prompt exceeds 8000 characters"] }
+    const reason =
+      err.cause?.detail ?? Object.values(err.cause ?? {}).flat()[0];
+    if (typeof reason === "string") return reason;
+  }
   if (err instanceof Error) return err.message;
   if (typeof err === "string") return err;
   try {

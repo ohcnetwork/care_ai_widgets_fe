@@ -14,6 +14,10 @@ export function Markdown({ content, className }: MarkdownProps) {
   if (!content) return null;
 
   const html = content
+    // The text comes from an AI that read the patient's record, so no HTML in it may take effect.
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
     // bold
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     // line breaks into paragraphs
